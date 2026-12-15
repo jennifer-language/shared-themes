@@ -430,13 +430,17 @@ func wcag(t as model.Theme) {
     return strings.join($out, "\n");
 }
 
-# badge is a theme's WCAG level for its card.
+# badge is a theme's WCAG rating, the label at the foot of its card.
 func badge(t as model.Theme) {
     def got as string init level($t);
     if ($got == "") {
-        return " <span class=\"badge below\">below AA</span>";
+        return "<span class=\"badge below\"" +
+            attr("title", "Some text pairs fall short of WCAG 2.2 AA; see the theme page") +
+            ">Below WCAG 2.2 AA</span>";
     }
-    return " <span class=\"badge pass\">WCAG " + $got + "</span>";
+    return "<span class=\"badge pass\"" +
+        attr("title", "Meets WCAG 2.2 " + $got + " colour contrast in light and dark mode") +
+        ">WCAG 2.2 " + $got + "</span>";
 }
 
 # shots is the screenshot gallery for one theme, from what is committed.
@@ -557,8 +561,9 @@ func card(t as model.Theme) {
     return "<a class=\"theme-card\"" + attr("href", "themes/" + $t.name + ".html") + ">" +
         "<span class=\"strip\">" + strings.join($strip, "") + "</span>" +
         "<span class=\"theme-name\">" + esc($t.label) + " <code>" + esc($t.name) +
-        "</code>" + badge($t) + "</span>" +
-        "<span class=\"theme-desc\">" + esc($t.description) + "</span></a>";
+        "</code></span>" +
+        "<span class=\"theme-desc\">" + esc($t.description) + "</span>" +
+        "<span class=\"theme-foot\">" + badge($t) + "</span></a>";
 }
 
 # index is the front page.

@@ -171,11 +171,12 @@ thead th { color: var(--st-muted); font-weight: 600; }
 .verdict.below { border-left-color: var(--st-adm-caution); background: var(--st-adm-caution-fill); }
 .wcag td.pass, .contrast td.pass { color: var(--st-text); }
 .wcag td.below { color: var(--st-adm-caution); font-weight: 600; }
+/* The rating sits at the foot of every card, so the labels line up across a row. */
+.theme-foot { margin-top: auto; padding-top: 0.2rem; }
 .badge {
   display: inline-block;
-  margin-left: 0.3rem;
-  padding: 0 0.4rem;
-  font-size: 0.72rem;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.5;
   vertical-align: middle;
