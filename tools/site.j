@@ -48,7 +48,7 @@ import "../src/themefile.j" as themefile;
 def const PREFIX as string init "st";
 
 # The theme the index and the reference pages wear.
-def const SITE_THEME as string init "grimoire";
+def const SITE_THEME as string init "nordic";
 
 # The apps whose screenshots a theme page shows, and the modes.
 def const APPS as list of string init ["grimoire", "cantrip"];
