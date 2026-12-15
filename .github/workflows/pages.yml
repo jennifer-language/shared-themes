@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: LGPL-3.0-only
+# SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev>
+
+# Build the themes site from main and publish it with GitHub Pages, at
+# https://jennifer-language.github.io/shared-themes/ (themes.SITE).
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  JENNIFER_REF: "0.30.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - if: ${{ !contains(env.JENNIFER_REF, '.') }}
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+
+      - name: Install Jennifer ${{ env.JENNIFER_REF }}
+        run: ./tools/install-jennifer.sh "$JENNIFER_REF"
+
+      - name: Build the site
+        run: jennifer run tools/site.j build/site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

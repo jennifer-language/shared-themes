@@ -1,0 +1,11 @@
+# The generated site (tools/site.j); only site/static and site/screenshots are committed.
+build/
+
+# jvc vendor tree
+vendor/
+.jvc/
+
+# Editors and operating systems
+*.swp
+*~
+.DS_Store

@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: LGPL-3.0-only
+# SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev>
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["[0-9]+.[0-9]+.[0-9]+", "[0-9]+.[0-9]+.[0-9]+-*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The interpreter CI runs against: a release (X.Y.Z, installed from its
+  # checksummed .deb) or a commit of Jennifer's main branch (built with Go).
+  # It is the floor in deck.toml. Not named JENNIFER: tools/check.sh reads
+  # that as the path of the interpreter to run.
+  JENNIFER_REF: "0.30.0"
+
+jobs:
+  check:
+    name: Lint, tests and the site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - if: ${{ !contains(env.JENNIFER_REF, '.') }}
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+
+      - name: Install Jennifer ${{ env.JENNIFER_REF }}
+        run: ./tools/install-jennifer.sh "$JENNIFER_REF"
+
+      # Guards against CI testing an interpreter below the [engines] floor.
+      - name: Check the pinned interpreter satisfies the [engines] floor
+        run: |
+          set -eu
+          floor="$(sed -n 's/^jennifer = ">=\(.*\)"$/\1/p' deck.toml)"
+          installed="$(jennifer version)"
+          echo "deck.toml floor: $floor, CI pins: $JENNIFER_REF, installed: $installed"
+          case "$installed" in
+            *-dev*) exit 0 ;;
+          esac
+          lowest="$(printf '%s\n%s\n' "$floor" "$installed" | sort -V | head -1)"
+          test "$lowest" = "$floor" || {
+            echo "::error::CI runs jennifer $installed, below the deck.toml floor $floor"
+            exit 1
+          }
+
+      # The agreement with grimoire and cantrip needs their sibling checkouts,
+      # so it is skipped here and run in the workspace.
+      - name: Run the gate
+        run: ./tools/check.sh
