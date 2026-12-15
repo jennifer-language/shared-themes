@@ -40,7 +40,7 @@ It needs Jennifer 0.30.0 or newer and no capability, so it loads on
 
 ## The model
 
-- **18 themes**, each a light and a dark palette of 14 colours, code colours
+- **20 themes**, each a light and a dark palette of 14 colours, code colours
   for both, three font slots, a corner radius and a text measure.
 - **Three layers:** `web` (a reflowing page), `slides` (a fixed stage),
   `print` (a PDF, DOCX or ODT). A theme names a font role per slot (`sans`,
