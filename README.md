@@ -40,7 +40,7 @@ It needs Jennifer 0.30.0 or newer and no capability, so it loads on
 
 ## The model
 
-- **14 themes**, each a light and a dark palette of 14 colours, code colours
+- **18 themes**, each a light and a dark palette of 14 colours, code colours
   for both, three font slots, a corner radius and a text measure.
 - **Three layers:** `web` (a reflowing page), `slides` (a fixed stage),
   `print` (a PDF, DOCX or ODT). A theme names a font role per slot (`sans`,
@@ -72,9 +72,9 @@ jennifer run tools/site.j build/site
 tools/screenshots.sh              # retake the app screenshots (chromium, ImageMagick)
 ```
 
-`tools/agree.j` (part of the gate when `../../apps/grimoire` and
-`../../apps/cantrip` are checked out in the workspace) holds the deck to the themes those
-apps carry until each takes its themes from here.
+`tools/agree.j` (part of the gate when `../../apps/grimoire` is checked out
+in the workspace) holds the deck to the themes grimoire carries until it takes
+its themes from here; cantrip already does.
 
 To try an untagged change in an app, point `JENNIFER_VENDOR` at a directory
 whose `jennifer/themes` is a link to this checkout's `src/` (the layout `jvc`

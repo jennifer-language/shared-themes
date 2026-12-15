@@ -23,11 +23,15 @@ import "./catalog/sixtyfour.j" as sixtyfour;
 import "./catalog/plain.j" as plain;
 import "./catalog/solar.j" as solar;
 import "./catalog/contrast.j" as contrast;
+import "./catalog/jennifer.j" as jennifer;
+import "./catalog/crimson.j" as crimson;
+import "./catalog/newsprint.j" as newsprint;
+import "./catalog/spectrum.j" as spectrum;
 
 /**
  * Every shipped theme: grimoire's eleven in grimoire's order, then cantrip's
- * three. An app that falls back to "the first theme" should name its default
- * instead of relying on this order.
+ * three, then the four added in 0.2.0. An app that falls back to "the first
+ * theme" should name its default instead of relying on this order.
  * @return {list of model.Theme} the themes
  */
 export func all() {
@@ -45,6 +49,10 @@ export func all() {
         sixtyfour.theme(),
         plain.theme(),
         solar.theme(),
-        contrast.theme()
+        contrast.theme(),
+        jennifer.theme(),
+        crimson.theme(),
+        newsprint.theme(),
+        spectrum.theme()
     ];
 }

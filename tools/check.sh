@@ -3,9 +3,8 @@
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev>
 #
 # The whole gate, in the order a failure is cheapest to read: formatting,
-# lint, docblocks, every test overlay, the agreement with grimoire's and
-# cantrip's themes (only where their sibling checkouts exist), and a build
-# of the site. This is what CI runs.
+# lint, docblocks, every test overlay, the agreement with grimoire's themes
+# (only where its workspace checkout exists), and a build of the site. This is what CI runs.
 #
 # Set JENNIFER=/path/to/jennifer to test against a specific interpreter.
 
@@ -60,11 +59,11 @@ for t in src/*_test.j; do
     fi
 done
 
-step "agreement with grimoire and cantrip"
-if [ -f ../../apps/grimoire/src/theme.j ] && [ -f ../../apps/cantrip/src/theme.j ]; then
+step "agreement with grimoire"
+if [ -f ../../apps/grimoire/src/theme.j ]; then
     "$JENNIFER" run tools/agree.j || status=1
 else
-    echo "skipped: ../../apps/grimoire and ../../apps/cantrip are not checked out in this workspace"
+    echo "skipped: ../../apps/grimoire is not checked out in this workspace"
 fi
 
 if [ -f tools/site.j ]; then

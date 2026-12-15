@@ -48,7 +48,7 @@ import "../src/themefile.j" as themefile;
 def const PREFIX as string init "st";
 
 # The theme the index and the reference pages wear.
-def const SITE_THEME as string init "nordic";
+def const SITE_THEME as string init "jennifer";
 
 # The apps whose screenshots a theme page shows, and the modes.
 def const APPS as list of string init ["grimoire", "cantrip"];
@@ -290,17 +290,78 @@ func fonts(t as model.Theme) {
     return strings.join($out, "\n");
 }
 
-# contrastTable is the measured contrast of every text pair, as the web layer
-# shows it.
-func contrastTable(t as model.Theme) {
-    def r as model.Resolved init themes.forLayer($t, "web");
-    def level as string init "AA";
-    if ($t.minContrast == model.AAA) {
-        $level = "AAA";
+# lowest is the lowest contrast of a set of pairs in one palette, as
+# [ratio, "fg on bg"], so a verdict can name the weakest pair.
+func lowest(p as model.Palette, pairs as list of string) {
+    def low as float init 22.0;
+    def which as string init "";
+    for (def pair in $pairs) {
+        def parts as list of string init strings.split($pair, "/");
+        def value as float init colour.contrast(
+            model.slotOf($p, $parts[0]),
+            model.slotOf($p, $parts[1]));
+        if ($value < $low) {
+            $low = $value;
+            $which = $parts[0] + " on " + $parts[1];
+        }
     }
+    return [convert.toString($low), $which];
+}
+
+# meets is whether a palette keeps a set of pairs at a ratio.
+func meets(p as model.Palette, pairs as list of string, minimum as float) {
+    return convert.toFloat(lowest($p, $pairs)[0]) >= $minimum;
+}
+
+# level is the WCAG level a theme's colours meet as the web layer shows them,
+# in both modes: "AAA", "AA", or "" when they fall short of AA.
+func level(t as model.Theme) {
+    def r as model.Resolved init themes.forLayer($t, "web");
+    for (def p in [$r.light, $r.dark]) {
+        if (not meets($p, PAIRS, model.AA) or not meets($p, ["accent/bg"], 3.0)) {
+            return "";
+        }
+    }
+    for (def p in [$r.light, $r.dark]) {
+        if (not meets($p, PAIRS, model.AAA)) {
+            return "AA";
+        }
+    }
+    return "AAA";
+}
+
+# criterion is one success criterion's row: what it needs, and the result in
+# each mode with the weakest pair. A level the theme does not claim (AAA for
+# most) is reported as not met rather than as a failure.
+func criterion(
+    r as model.Resolved,
+    sc as list of string,
+    pairs as list of string,
+    minimum as float,
+    claimed as bool) {
+    def row as string init "<tr><th>" + esc($sc[0]) + "</th><td>" + esc($sc[1]) + "</td><td>" +
+        esc($sc[2]) + "</td>";
+    for (def p in [$r.light, $r.dark]) {
+        def low as list of string init lowest($p, $pairs);
+        def mark as string init "pass";
+        def label as string init "pass";
+        if (convert.toFloat($low[0]) < $minimum) {
+            $mark = "below";
+            $label = "below";
+            if (not $claimed) {
+                $mark = "unclaimed";
+                $label = "not met (not claimed)";
+            }
+        }
+        $row = $row + "<td" + attr("class", $mark) + ">" + $label + "<br><span class=\"muted\">" +
+            "lowest " + ratio(convert.toFloat($low[0])) + ":1, " + esc($low[1]) + "</span></td>";
+    }
+    return $row + "</tr>";
+}
+
+# pairTable is the measured contrast of every text pair, light and dark.
+func pairTable(t as model.Theme, r as model.Resolved) {
     def out as list of string;
-    $out[] = "<p>This theme keeps WCAG " + $level + " (" + ratio($t.minContrast) +
-        ":1) for text. Code colours are adjusted to reach it on their background.</p>";
     $out[] = "<table class=\"contrast\"><thead><tr><th>Text on</th><th>light</th>" +
         "<th>dark</th></tr></thead><tbody>";
     for (def pair in PAIRS) {
@@ -321,6 +382,61 @@ func contrastTable(t as model.Theme) {
     }
     $out[] = "</tbody></table>";
     return strings.join($out, "\n");
+}
+
+# wcag is the theme's accessibility section: a verdict, the WCAG 2.2 colour
+# criteria in each mode, every text pair, and what the measurement covers.
+func wcag(t as model.Theme) {
+    def r as model.Resolved init themes.forLayer($t, "web");
+    def got as string init level($t);
+    def out as list of string;
+    if ($got == "") {
+        $out[] = "<p class=\"verdict below\"><strong>Does not fully meet WCAG 2.2 AA colour " +
+            "contrast.</strong> The pairs marked below fall short; their values stay as the " +
+            "apps show them until each one is decided.</p>";
+    } else {
+        $out[] = "<p class=\"verdict pass\"><strong>Meets WCAG 2.2 " + $got +
+            " colour contrast</strong> in light and dark mode.</p>";
+    }
+    def code as string init "4.5:1 (AA)";
+    if ($t.minContrast == model.AAA) {
+        $code = "7:1 (AAA)";
+    }
+    $out[] = "<table class=\"wcag\"><thead><tr><th>Success criterion</th><th>Level</th>" +
+        "<th>Needs</th><th>light</th><th>dark</th></tr></thead><tbody>";
+    def aaa as bool init $t.minContrast == model.AAA;
+    $out[] = criterion($r, ["1.4.3 Contrast (Minimum)", "AA", "text 4.5:1"], PAIRS, model.AA, true);
+    $out[] = criterion(
+        $r,
+        ["1.4.6 Contrast (Enhanced)", "AAA", "text 7:1"],
+        PAIRS,
+        model.AAA,
+        $aaa);
+    $out[] = criterion(
+        $r,
+        ["1.4.11 Non-text Contrast", "AA", "accent 3:1: links, focus rings, the active item"],
+        ["accent/bg"],
+        3.0,
+        true);
+    $out[] = "</tbody></table>";
+    $out[] = "<p>Code colours are adjusted to reach " + $code + " on the code background in " +
+        "every layer, so highlighted code keeps the theme's level.</p>";
+    $out[] = "<h3>Every text pair</h3>" + pairTable($t, $r);
+    $out[] = "<p class=\"muted\">What this covers: the contrast of the theme's own colours, " +
+        "measured as WCAG 2.2 defines it, every pair at the normal-text threshold (headings " +
+        "would also pass at the large-text 3:1). A page's conformance also depends on the app " +
+        "and the content: structure, text alternatives, keyboard use, and not telling things " +
+        "apart by colour alone.</p>";
+    return strings.join($out, "\n");
+}
+
+# badge is a theme's WCAG level for its card.
+func badge(t as model.Theme) {
+    def got as string init level($t);
+    if ($got == "") {
+        return " <span class=\"badge below\">below AA</span>";
+    }
+    return " <span class=\"badge pass\">WCAG " + $got + "</span>";
 }
 
 # shots is the screenshot gallery for one theme, from what is committed.
@@ -417,7 +533,7 @@ func themePage(t as model.Theme, out as string) {
         "draws the role with its own fonts.</p>" + fonts($t) + "<p>Corner radius " +
         convert.toString($t.radius) + " px, text measure " + convert.toString($t.contentWidth) +
         " px.</p></section>";
-    $b[] = "<section id=\"contrast\"><h2>Contrast</h2>" + contrastTable($t) + "</section>";
+    $b[] = "<section id=\"wcag\"><h2>Accessibility (WCAG)</h2>" + wcag($t) + "</section>";
     $b[] = "<section id=\"screenshots\"><h2>In the apps</h2>" + shots($t.name, $out) + "</section>";
     $b[] = "<section id=\"use\"><h2>Use it</h2>" + usage($t.name) + "</section>";
     return page($t.label + " - Jennifer themes", $t.name, "../", "", strings.join($b, "\n"));
@@ -441,7 +557,7 @@ func card(t as model.Theme) {
     return "<a class=\"theme-card\"" + attr("href", "themes/" + $t.name + ".html") + ">" +
         "<span class=\"strip\">" + strings.join($strip, "") + "</span>" +
         "<span class=\"theme-name\">" + esc($t.label) + " <code>" + esc($t.name) +
-        "</code></span>" +
+        "</code>" + badge($t) + "</span>" +
         "<span class=\"theme-desc\">" + esc($t.description) + "</span></a>";
 }
 
