@@ -522,7 +522,8 @@ func themePage(t as model.Theme, out as string) {
     def b as list of string;
     $b[] = "<section class=\"hero\"><p class=\"eyebrow\">Theme</p><h1>" + esc($t.label) +
         " <code>" + esc($t.name) + "</code></h1><p class=\"lede\">" + esc($t.description) +
-        "</p><p><a class=\"button\"" + attr("href", $t.name + ".toml") +
+        "</p><p class=\"theme-foot\">" + badge($t) + "</p><p><a class=\"button\"" +
+        attr("href", $t.name + ".toml") +
         attr("download", $t.name +
         ".toml") + ">Start a house theme from it</a></p></section>";
     $b[] = "<section id=\"colours\"><h2>Colours</h2><div class=\"schemes\">" +

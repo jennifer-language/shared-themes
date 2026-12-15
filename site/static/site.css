@@ -171,8 +171,9 @@ thead th { color: var(--st-muted); font-weight: 600; }
 .verdict.below { border-left-color: var(--st-adm-caution); background: var(--st-adm-caution-fill); }
 .wcag td.pass, .contrast td.pass { color: var(--st-text); }
 .wcag td.below { color: var(--st-adm-caution); font-weight: 600; }
-/* The rating sits at the foot of every card, so the labels line up across a row. */
-.theme-foot { margin-top: auto; padding-top: 0.2rem; }
+/* The rating, on its own line right below the description, on a card and atop a theme page. */
+.theme-foot { display: block; }
+.hero .theme-foot { margin: -0.4rem 0 1rem; }
 .badge {
   display: inline-block;
   padding: 0.05rem 0.55rem;
