@@ -40,9 +40,8 @@ import "./catalog/brass.j" as brass;
 
 /**
  * Every shipped theme: grimoire's eleven in grimoire's order, then cantrip's
- * three, the ten added in 0.2.0, and the four added in 0.3.0. An app that
- * falls back to "the first theme" should name its default instead of relying
- * on this order.
+ * three, then the fourteen added in 0.2.0. An app that falls back to "the
+ * first theme" should name its default instead of relying on this order.
  * @return {list of model.Theme} the themes
  */
 export func all() {
