@@ -41,9 +41,10 @@ check that the accent and the font roles stay the theme's.
 
 Every text pair is held to WCAG AA (AAA for `contrast`) in every layer. The
 default code colours fall under AA on most light grounds, so they are made
-legible on their code background, as cantrip has always done. Shipped values
-that fall short are listed in the test until a decision is made about each,
-because changing one changes an app's output.
+legible on their code background, as cantrip has always done. The nine
+shipped values that fell short when the deck was built were darkened in
+0.2.1, each in OKLab with its hue and chroma kept and only just past AA
+(`solar`'s gold moved most); there are no exceptions.
 
 ## Theme files take over what was CSS
 
