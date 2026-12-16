@@ -66,15 +66,11 @@ It needs Jennifer 0.30.0 or newer and no capability, so it loads on
 ## Working on it
 
 ```sh
-tools/check.sh                    # the gate: fmt, lint, docblocks, tests, agreement, site
+tools/check.sh                    # the gate: fmt, lint, docblocks, tests, site
 jennifer test src/layer_test.j    # one suite
 jennifer run tools/site.j build/site
 tools/screenshots.sh              # retake the app screenshots (chromium, ImageMagick)
 ```
-
-`tools/agree.j` (part of the gate when `../../apps/grimoire` is checked out
-in the workspace) holds the deck to the themes grimoire carries until it takes
-its themes from here; cantrip already does.
 
 To try an untagged change in an app, point `JENNIFER_VENDOR` at a directory
 whose `jennifer/themes` is a link to this checkout's `src/` (the layout `jvc`
