@@ -54,36 +54,13 @@ def const SITE_THEME as string init "jennifer";
 def const APPS as list of string init ["grimoire", "cantrip"];
 def const MODES as list of string init ["light", "dark"];
 
-# The themes each app's current release offers. Until an app takes its themes
-# from this deck its own list applies; update it when the app migrates.
-def const GRIMOIRE_THEMES as list of string init [
-    "carbon",
-    "ember",
-    "grimoire",
-    "ivy",
-    "meridian",
-    "nordic",
-    "obsidian",
-    "orchid",
-    "sepia",
-    "sixtyfour",
-    "terminal"
-];
-def const CANTRIP_THEMES as list of string init [
-    "carbon",
-    "contrast",
-    "ember",
-    "grimoire",
-    "ivy",
-    "meridian",
-    "nordic",
-    "obsidian",
-    "orchid",
-    "plain",
-    "sepia",
-    "solar",
-    "terminal"
-];
+# Whether the apps' current releases offer a theme. grimoire (since 0.9.0) and
+# cantrip (since 0.12.0) take their themes from this deck, and both lock its
+# 0.2.0: every theme here. Should the deck get ahead of an app's lock, list that
+# app's locked themes again.
+func offered(name as string) {
+    return themes.has($name);
+}
 
 # The text pairs the tests hold to a theme's minimum contrast.
 def const PAIRS as list of string init [
@@ -494,12 +471,12 @@ func usage(name as string) {
         "grimoire",
         "grimoire.toml",
         "[html]\ntheme = \"" + $name + "\"",
-        lists.contains(GRIMOIRE_THEMES, $name));
+        offered($name));
     $out[] = useCard(
         "cantrip",
         "the talk's front matter",
         "---\ntheme: " + $name + "\n---",
-        lists.contains(CANTRIP_THEMES, $name));
+        offered($name));
     $out[] = useCard("lore", "lore.toml", "theme = \"" + $name + "\"", true);
     $out[] = "</div>";
     return strings.join($out, "\n");

@@ -24,8 +24,8 @@
 
 set -eu
 
-GRIMOIRE_REF=${GRIMOIRE_REF:-0.8.0}
-CANTRIP_REF=${CANTRIP_REF:-0.11.0}
+GRIMOIRE_REF=${GRIMOIRE_REF:-0.9.0}
+CANTRIP_REF=${CANTRIP_REF:-0.12.0}
 START_SLIDE=${START_SLIDE:-6}
 CHROMIUM=${CHROMIUM:-chromium}
 MAGICK=${MAGICK:-magick}
@@ -89,6 +89,10 @@ wanted() {
 grimoire() {
     fetch grimoire "$GRIMOIRE_REF"
     g="$work/grimoire"
+    # From its first release on this deck its themes are vendored, as its lock pins.
+    if [ -f "$g/scripts/vendor.sh" ]; then
+        (cd "$g" && sh scripts/vendor.sh >/dev/null)
+    fi
     (cd "$g" && "$JENNIFER" run bin/grimoire build --src docs --out "$work/gsite" --quiet)
     for mode in light dark; do
         sed "s|<head>|<head><script>try{localStorage.setItem(\"grimoire-mode\",\"$mode\");}catch(e){}</script>|" \
@@ -107,6 +111,10 @@ grimoire() {
 cantrip() {
     fetch cantrip "$CANTRIP_REF"
     c="$work/cantrip"
+    # From 0.12.0 its themes come from this deck: vendor them as its lock pins.
+    if [ -f "$c/scripts/vendor.sh" ]; then
+        (cd "$c" && sh scripts/vendor.sh >/dev/null)
+    fi
     for theme in $(cd "$c" && "$JENNIFER" run bin/cantrip themes | sed -n '/^themes/,/^ratios/s/^  \([a-z][a-z0-9]*\) .*/\1/p'); do
         wanted "$theme" || continue
         for mode in light dark; do
