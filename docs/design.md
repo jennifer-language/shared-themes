@@ -1,7 +1,7 @@
 # Design
 
-Why `@jennifer/themes` is shaped as it is. The plan, with what is decided and
-what is open, is `../PLAN.md`.
+Why `@jennifer/themes` is shaped as it is. What is still to do or to decide is
+`../TODO.md`.
 
 ## One theme, every app
 
