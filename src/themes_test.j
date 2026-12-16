@@ -29,7 +29,7 @@ func testByNameFindsEveryThemeAndRefusesTheRest() {
         testing.assertEqual($e.kind, "theme");
         $message = $e.message;
     }
-    testing.assertContains($message, "unknown theme \"midnight\"; known: carbon, contrast");
+    testing.assertContains($message, "unknown theme \"midnight\"; known: brass, carbon");
 }
 
 func testResolveANameOrAFile() {
@@ -54,5 +54,5 @@ func testCatalogLinesStartWithTheNameAndAreSorted() {
     def lines as list of string init catalogLines();
     testing.assertEqual(len($lines), len(all()));
     testing.assertEqual($lines, lists.sort($lines));
-    testing.assertTrue(strings.startsWith($lines[0], "carbon - Carbon: "));
+    testing.assertTrue(strings.startsWith($lines[0], "brass - Brass: "));
 }

@@ -33,11 +33,16 @@ import "./catalog/harvest.j" as harvest;
 import "./catalog/dusk.j" as dusk;
 import "./catalog/sage.j" as sage;
 import "./catalog/wave.j" as wave;
+import "./catalog/glacier.j" as glacier;
+import "./catalog/fern.j" as fern;
+import "./catalog/fuchsia.j" as fuchsia;
+import "./catalog/brass.j" as brass;
 
 /**
  * Every shipped theme: grimoire's eleven in grimoire's order, then cantrip's
- * three, then the ten added in 0.2.0. An app that falls back to "the first
- * theme" should name its default instead of relying on this order.
+ * three, the ten added in 0.2.0, and the four added in 0.3.0. An app that
+ * falls back to "the first theme" should name its default instead of relying
+ * on this order.
  * @return {list of model.Theme} the themes
  */
 export func all() {
@@ -65,6 +70,10 @@ export func all() {
         harvest.theme(),
         dusk.theme(),
         sage.theme(),
-        wave.theme()
+        wave.theme(),
+        glacier.theme(),
+        fern.theme(),
+        fuchsia.theme(),
+        brass.theme()
     ];
 }
