@@ -55,7 +55,7 @@ func schemes(t as model.Theme) {
     return {"light": $t.light, "dark": $t.dark};
 }
 
-func testTwentyThemesWithUniqueNames() {
+func testTwentyFourThemesWithUniqueNames() {
     def names as list of string;
     for (def t in all()) {
         testing.assertFalse(lists.contains($names, $t.name));
@@ -67,8 +67,10 @@ func testTwentyThemesWithUniqueNames() {
             "carbon",
             "contrast",
             "crimson",
+            "dusk",
             "ember",
             "grimoire",
+            "harvest",
             "ivy",
             "jennifer",
             "meridian",
@@ -79,11 +81,13 @@ func testTwentyThemesWithUniqueNames() {
             "orchid",
             "pastel",
             "plain",
+            "sage",
             "sepia",
             "sixtyfour",
             "solar",
             "spectrum",
-            "terminal"
+            "terminal",
+            "wave"
         ]);
 }
 

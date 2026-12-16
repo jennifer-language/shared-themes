@@ -29,10 +29,14 @@ import "./catalog/newsprint.j" as newsprint;
 import "./catalog/spectrum.j" as spectrum;
 import "./catalog/pastel.j" as pastel;
 import "./catalog/nocturne.j" as nocturne;
+import "./catalog/harvest.j" as harvest;
+import "./catalog/dusk.j" as dusk;
+import "./catalog/sage.j" as sage;
+import "./catalog/wave.j" as wave;
 
 /**
  * Every shipped theme: grimoire's eleven in grimoire's order, then cantrip's
- * three, then the six added in 0.2.0. An app that falls back to "the first
+ * three, then the ten added in 0.2.0. An app that falls back to "the first
  * theme" should name its default instead of relying on this order.
  * @return {list of model.Theme} the themes
  */
@@ -57,6 +61,10 @@ export func all() {
         newsprint.theme(),
         spectrum.theme(),
         pastel.theme(),
-        nocturne.theme()
+        nocturne.theme(),
+        harvest.theme(),
+        dusk.theme(),
+        sage.theme(),
+        wave.theme()
     ];
 }
