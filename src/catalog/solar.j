@@ -5,7 +5,8 @@
 /**
  * The `solar` theme, from cantrip. The Solarized grounds, warm cream by day and
  * deep teal by night, with the palette's gold as the accent and its accents
- * as the code colours, the same in both modes.
+ * as the code colours, the same in both modes. On cream the gold and the grey
+ * are deepened to reach AA, and the accent carries cream text.
  * @module solar
  * @author mplx <mplx@jennifer-lang.dev>
  * @license LGPL-3.0-only
@@ -27,11 +28,11 @@ export func theme() as model.Theme {
             "#eee8d5",
             "#d3cbb7",
             "#073642",
-            "#657b83",
-            "#b58900",
-            "#b58900",
-            "#8f6c00",
-            "#002b36",
+            "#5e747c",
+            "#936900",
+            "#936900",
+            "#6f4d00",
+            "#fdf6e3",
             "#073642",
             "#eee8d5",
             "rgba(181, 137, 0, 0.18)",

@@ -34,22 +34,6 @@ def const PAIRS as list of string init [
     "onAccent/accent"
 ];
 
-# Shipped values below their theme's minimum, found when the deck was built
-# (2026-12-15). Each is `theme mode fg/bg`. They are kept as the apps show them
-# until a decision is made per value: changing one changes an app's output.
-# Anything not listed here fails.
-def const KNOWN_SHORTFALLS as list of string init [
-    "grimoire light muted/bg",
-    "nordic light muted/bg",
-    "nordic light accent/bg",
-    "nordic light onAccent/accent",
-    "carbon light accent/bg",
-    "carbon light onAccent/accent",
-    "solar light muted/bg",
-    "solar light heading/bg",
-    "solar light accent/bg"
-];
-
 # schemes is a theme's two palettes with their mode names.
 func schemes(t as model.Theme) {
     return {"light": $t.light, "dark": $t.dark};
@@ -162,8 +146,7 @@ func testEveryOverrideSetsSomething() {
     }
 }
 
-# Every pair at the theme's minimum, in every layer, except the known
-# shortfalls; and a known shortfall that has been fixed must leave the list.
+# Every pair at the theme's minimum, in every layer.
 # below lists the pairs of one palette under a minimum, as `theme mode pair`.
 func below(t as model.Theme, p as model.Palette, mode as string) {
     def out as list of string;
@@ -203,20 +186,7 @@ func testPalettesKeepTheirContrast() {
     for (def t in all()) {
         $found = lists.concat($found, shortfalls($t));
     }
-    def unexpected as list of string;
-    for (def id in $found) {
-        if (not lists.contains(KNOWN_SHORTFALLS, $id)) {
-            $unexpected[] = $id;
-        }
-    }
-    def fixed as list of string;
-    for (def id in KNOWN_SHORTFALLS) {
-        if (not lists.contains($found, $id)) {
-            $fixed[] = $id;
-        }
-    }
-    testing.assertEqual($unexpected, []);
-    testing.assertEqual($fixed, []);
+    testing.assertEqual($found, []);
 }
 
 func testCodeColoursReachTheMinimumInEveryLayer() {

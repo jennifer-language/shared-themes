@@ -28,7 +28,7 @@ export func theme() as model.Theme {
             "#ece2d2",
             "#ded1bd",
             "#3a332b",
-            "#7d7263",
+            "#7a6f60",
             "#241f19",
             "#a8531f",
             "#8a4218",
