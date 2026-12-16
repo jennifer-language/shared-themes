@@ -56,7 +56,7 @@ It needs Jennifer 0.30.0 or newer and no capability, so it loads on
 |---|---|
 | `themes.j` | the entry: `all`, `names`, `has`, `byName`, `resolve`, `forLayer`, `pageUrl`, `catalogLines`, `SITE` |
 | `model.j` | `Palette`, `Syntax`, `Fonts`, `Theme`, `Resolved`, `FontFace`, the slot and token lists |
-| `layer.j` | the layers: font roles, print rules, overrides, legible code colours |
+| `layer.j` | the layers: font roles, print rules, overrides, legible code colours, `officeFont` for DOCX / ODT |
 | `css.j` | custom-property rows, `block`, `stylesheet`, `fontFaces` |
 | `colour.j` | colour notations, hex and channels, WCAG contrast, `tint`, `mix`, `legible` |
 | `themefile.j` | the theme-file loader, and `houseFile` to start one from a theme |

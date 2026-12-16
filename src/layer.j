@@ -12,7 +12,8 @@
  * - **fonts:** a theme names a role per slot (`sans`, `serif`, `mono`) and
  *   each layer maps it. `web` uses system stacks; `slides` uses stacks whose
  *   widths stay close to Helvetica, so a slide fits the same on every machine
- *   and breaks lines like its PDF; `print` uses the PDF standard-14 fonts.
+ *   and breaks lines like its PDF; `print` uses the PDF standard-14 fonts
+ *   (`officeFont` names their DOCX / ODT equivalents).
  * - **print colours:** paper has no dark mode, so `print` takes the light
  *   scheme for both.
  *
@@ -87,6 +88,26 @@ export func roleFont(layer as string, role as string) as string {
         when "mono" { return WEB_MONO; }
     }
     return WEB_SANS;
+}
+
+/**
+ * The font a word processor should name for a `print` font, for a DOCX or ODT
+ * drawn with the `print` layer. Word and LibreOffice do not know the PDF
+ * standard-14 names; these have the same widths (Liberation Sans, Serif and
+ * Mono stand in for them on Linux), so a document lays out like its PDF.
+ * @param printFont {string} a font `print` gives: `Helvetica`, `Times-Roman`
+ *     or `Courier`
+ * @return {string} `Arial`, `Times New Roman` or `Courier New`
+ * @throws {Error} kind "theme" for any other name
+ */
+export func officeFont(printFont as string) as string {
+    match ($printFont) {
+        when "Helvetica" { return "Arial"; }
+        when "Times-Roman" { return "Times New Roman"; }
+        when "Courier" { return "Courier New"; }
+    }
+    throw themeError("\"" + $printFont + "\" is not a print font; known: Helvetica, " +
+        "Times-Roman, Courier");
 }
 
 /**

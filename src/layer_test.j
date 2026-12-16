@@ -23,6 +23,23 @@ func testRolesMapPerLayer() {
 
 # Every CSS stack ends in a generic family, so a host with none of the named
 # faces still renders the intended shape.
+# Every font `print` gives has a word-processor name, and nothing else does.
+func testEveryPrintFontHasAnOfficeName() {
+    testing.assertEqual(officeFont("Helvetica"), "Arial");
+    testing.assertEqual(officeFont("Times-Roman"), "Times New Roman");
+    testing.assertEqual(officeFont("Courier"), "Courier New");
+    for (def role in model.ROLES) {
+        testing.assertTrue(officeFont(roleFont("print", $role)) != "");
+    }
+    try {
+        officeFont("Arial");
+        testing.assertTrue(false);
+    } catch (e) {
+        testing.assertEqual($e.kind, "theme");
+        testing.assertContains($e.message, "not a print font");
+    }
+}
+
 func testEveryStackEndsInItsGenericFamily() {
     for (def name in ["web", "slides"]) {
         for (def role in model.ROLES) {

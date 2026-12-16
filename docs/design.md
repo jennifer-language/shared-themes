@@ -37,6 +37,11 @@ the same everywhere, the PDF standard-14 fonts in print), and `print` takes
 the light scheme. A layer may change only what its medium forces; the tests
 check that the accent and the font roles stay the theme's.
 
+A DOCX or ODT is drawn with `print` too, but Word and LibreOffice do not know
+the standard-14 names, so `officeFont` maps them to `Arial`, `Times New Roman`
+and `Courier New`: the same widths, so a document lays out like its PDF. It is
+a function, not a fourth layer, because nothing else differs.
+
 ## Contrast is measured, not assumed
 
 Every text pair is held to WCAG AA (AAA for `contrast`) in every layer. The

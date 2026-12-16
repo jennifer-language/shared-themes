@@ -56,3 +56,7 @@ func testCatalogLinesStartWithTheNameAndAreSorted() {
     testing.assertEqual($lines, lists.sort($lines));
     testing.assertTrue(strings.startsWith($lines[0], "brass - Brass: "));
 }
+
+func testOfficeFontIsTheLayers() {
+    testing.assertEqual(officeFont("Times-Roman"), "Times New Roman");
+}

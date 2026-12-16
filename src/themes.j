@@ -117,6 +117,16 @@ export func forLayer(t as model.Theme, name as string) as model.Resolved {
 }
 
 /**
+ * The font a DOCX or ODT names for a `print` font. See `layer.officeFont`.
+ * @param printFont {string} `Helvetica`, `Times-Roman` or `Courier`
+ * @return {string} `Arial`, `Times New Roman` or `Courier New`
+ * @throws {Error} kind "theme" for any other name
+ */
+export func officeFont(printFont as string) as string {
+    return layer.officeFont($printFont);
+}
+
+/**
  * The address of a shipped theme's page on the themes site.
  * @param name {string} the theme name
  * @return {string} the page's URL
