@@ -16,7 +16,7 @@ repository.
 
 ```toml
 [decks]
-"@jennifer/themes" = "^0.1.0"
+"@jennifer/themes" = "^0.2.2"
 
 [sources]
 "@jennifer/themes" = "https://git.jennifer-lang.dev/jennifer-language/shared-themes.git"
